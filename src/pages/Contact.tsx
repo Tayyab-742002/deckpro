@@ -425,6 +425,9 @@ const Contact = () => {
         throw new Error(errData.error || "Failed to send enquiry");
       }
 
+      // Meta Pixel conversion event (base code lives in index.html)
+      (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq?.("track", "Lead");
+
       setSubmitting(false);
       setUploadProgress("");
       setSubmitted(true);
