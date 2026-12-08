@@ -425,8 +425,14 @@ const Contact = () => {
         throw new Error(errData.error || "Failed to send enquiry");
       }
 
-      // Meta Pixel conversion event (base code lives in index.html)
-      (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq?.("track", "Lead");
+      // Conversion events, fired only after a successful submit
+      // (base tags for both live in index.html)
+      const w = window as unknown as {
+        fbq?: (...args: unknown[]) => void;
+        gtag?: (...args: unknown[]) => void;
+      };
+      w.fbq?.("track", "Lead");
+      w.gtag?.("event", "conversion", { send_to: "AW-18619490037/kqsuCL2v8sYdEPW9u65F" });
 
       setSubmitting(false);
       setUploadProgress("");
